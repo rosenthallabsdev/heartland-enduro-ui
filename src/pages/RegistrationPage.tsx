@@ -1,34 +1,37 @@
-import { useState, type ChangeEvent, type FormEvent } from 'react'
-import { CheckCircle2, Info } from 'lucide-react'
-import { PageHeader } from '../components/PageHeader'
-import { races } from '../data'
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import { CheckCircle2, Info } from "lucide-react";
+import { PageHeader } from "../components/PageHeader";
+import { useRaces } from "../racesState";
 
 type RegistrationForm = {
-  name: string
-  email: string
-  race: string
-  category: string
-}
+  name: string;
+  email: string;
+  race: string;
+  category: string;
+};
 
 const initialForm: RegistrationForm = {
-  name: '',
-  email: '',
-  race: '',
-  category: '',
-}
+  name: "",
+  email: "",
+  race: "",
+  category: "",
+};
 
 export function RegistrationPage() {
-  const [form, setForm] = useState(initialForm)
-  const [submitted, setSubmitted] = useState(false)
+  const { races, loading: racesLoading, error: racesError } = useRaces();
+  const [form, setForm] = useState(initialForm);
+  const [submitted, setSubmitted] = useState(false);
 
-  const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    setForm({ ...form, [event.target.name]: event.target.value })
-  }
+  const handleChange = (
+    event: ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+  ) => {
+    setForm({ ...form, [event.target.name]: event.target.value });
+  };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    setSubmitted(true)
-  }
+    event.preventDefault();
+    setSubmitted(true);
+  };
 
   return (
     <>
@@ -43,15 +46,18 @@ export function RegistrationPage() {
             {submitted ? (
               <div role="status" className="py-12 text-center">
                 <CheckCircle2 size={52} className="mx-auto text-emerald-500" />
-                <h2 className="mt-6 text-3xl font-black text-slate-950 dark:text-white">Registration received!</h2>
+                <h2 className="mt-6 text-3xl font-black text-slate-950 dark:text-white">
+                  Registration received!
+                </h2>
                 <p className="mx-auto mt-4 max-w-lg leading-7 text-slate-600 dark:text-slate-300">
-                  Thanks, {form.name}. Your demo registration for {form.race} is ready for review.
+                  Thanks, {form.name}. Your demo registration for {form.race} is
+                  ready for review.
                 </p>
                 <button
                   type="button"
                   onClick={() => {
-                    setSubmitted(false)
-                    setForm(initialForm)
+                    setSubmitted(false);
+                    setForm(initialForm);
                   }}
                   className="mt-8 rounded-full bg-slate-950 px-6 py-3 text-sm font-bold text-white dark:bg-white dark:text-slate-950"
                 >
@@ -88,6 +94,7 @@ export function RegistrationPage() {
                     Race
                     <select
                       required
+                      disabled={racesLoading || races.length === 0}
                       name="race"
                       value={form.race}
                       onChange={handleChange}
@@ -95,9 +102,18 @@ export function RegistrationPage() {
                     >
                       <option value="">Choose a race</option>
                       {races.map((race) => (
-                        <option key={race.name} value={race.name}>{race.name} - {race.date}</option>
+                        <option key={race.name} value={race.name}>
+                          {race.name} - {race.date}
+                        </option>
                       ))}
                     </select>
+                    {racesLoading && <span role="status">Loading races...</span>}
+                    {racesError && (
+                      <span role="alert">Unable to load races: {racesError}</span>
+                    )}
+                    {!racesLoading && !racesError && races.length === 0 && (
+                      <span>No races are currently available.</span>
+                    )}
                   </label>
                   <label className="grid gap-2 text-sm font-bold text-slate-700 dark:text-slate-200">
                     Category
@@ -117,8 +133,13 @@ export function RegistrationPage() {
                   </label>
                 </div>
                 <label className="mt-6 flex items-start gap-3 text-sm text-slate-600 dark:text-slate-300">
-                  <input required type="checkbox" className="mt-1 size-4 accent-emerald-500" />
-                  I have read the race rules and agree to follow the rider code of conduct.
+                  <input
+                    required
+                    type="checkbox"
+                    className="mt-1 size-4 accent-emerald-500"
+                  />
+                  I have read the race rules and agree to follow the rider code
+                  of conduct.
                 </label>
                 <button
                   type="submit"
@@ -142,5 +163,5 @@ export function RegistrationPage() {
         </div>
       </section>
     </>
-  )
+  );
 }

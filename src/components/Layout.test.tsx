@@ -28,4 +28,22 @@ describe('Layout', () => {
     expect(document.documentElement).toHaveClass('dark')
     expect(localStorage.getItem('heartland-theme')).toBe('dark')
   })
+
+  it('migrates the saved theme from the old storage key', () => {
+    localStorage.setItem('hearland-theme', 'dark')
+
+    render(
+      <MemoryRouter>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<p>Test page</p>} />
+          </Route>
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    expect(document.documentElement).toHaveClass('dark')
+    expect(localStorage.getItem('heartland-theme')).toBe('dark')
+    expect(localStorage.getItem('hearland-theme')).toBeNull()
+  })
 })

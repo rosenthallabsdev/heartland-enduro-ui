@@ -43,6 +43,12 @@ The light/dark theme is stored in `localStorage` under `heartland-theme`. On fir
 visit, the app uses the operating-system color preference. The theme control is
 available in the header on every page.
 
+## Race schedule data
+
+The schedule, registration form, and featured next race load from
+`http://127.0.0.1:8787/api/races`. Start the API service locally to populate
+these sections.
+
 ## Project structure
 
 ```text

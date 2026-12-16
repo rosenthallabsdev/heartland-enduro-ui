@@ -1,9 +1,11 @@
 import { CalendarDays, Clock3, Flag, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PageHeader } from '../components/PageHeader'
-import { races } from '../data'
+import { useRaces } from '../racesState'
 
 export function SchedulePage() {
+  const { races, loading, error } = useRaces()
+
   return (
     <>
       <PageHeader
@@ -13,7 +15,12 @@ export function SchedulePage() {
       />
       <section className="bg-slate-50 px-5 py-16 sm:px-8 dark:bg-slate-900">
         <div className="mx-auto max-w-6xl">
-          <div className="grid gap-5">
+          {loading && <p role="status">Loading races...</p>}
+          {error && <p role="alert">Unable to show the race schedule: {error}</p>}
+          {!loading && !error && races.length === 0 && (
+            <p role="status">No races are currently scheduled.</p>
+          )}
+          {!loading && !error && races.length > 0 && <div className="grid gap-5">
             {races.map((race, index) => (
               <article
                 key={race.name}
@@ -46,7 +53,7 @@ export function SchedulePage() {
                 </div>
               </article>
             ))}
-          </div>
+          </div>}
 
           <aside className="mt-10 rounded-3xl bg-slate-950 p-8 text-white sm:p-10">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">

@@ -6,44 +6,6 @@ export type Race = {
   status: 'Registration open' | 'Coming soon' | 'Registration closed'
 }
 
-export const races: Race[] = [
-  {
-    name: 'King Kong Krusher',
-    date: 'May 1-2, 2026',
-    location: 'Crescent, IA',
-    stages: 5,
-    status: 'Registration open',
-  },
-  {
-    name: 'Ridge Runner',
-    date: 'May 23, 2026',
-    location: 'Lake Ozark, MO',
-    stages: 6,
-    status: 'Registration open',
-  },
-  {
-    name: 'Loess Hills Classic',
-    date: 'July 11, 2026',
-    location: 'Harrison County, IA',
-    stages: 5,
-    status: 'Coming soon',
-  },
-  {
-    name: 'River Bluff Rally',
-    date: 'August 22, 2026',
-    location: 'Perry, KS',
-    stages: 6,
-    status: 'Coming soon',
-  },
-  {
-    name: 'Heartland Finale',
-    date: 'October 3, 2026',
-    location: 'Brown County, NE',
-    stages: 7,
-    status: 'Coming soon',
-  },
-]
-
 export const raceResults = [
   { place: 1, rider: 'Maya Thompson', category: 'Pro Women', time: '31:42.8' },
   { place: 2, rider: 'Elena Torres', category: 'Pro Women', time: '32:05.1' },

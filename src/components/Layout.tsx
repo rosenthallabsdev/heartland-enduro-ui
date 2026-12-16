@@ -24,7 +24,9 @@ const navigation = [
 ]
 
 function getInitialTheme(): Theme {
-  const storedTheme = localStorage.getItem('heartland-theme')
+  const storedTheme =
+    localStorage.getItem('heartland-theme') ??
+    localStorage.getItem('hearland-theme')
   if (storedTheme === 'light' || storedTheme === 'dark') {
     return storedTheme
   }
@@ -48,6 +50,7 @@ export function Layout() {
     document.documentElement.classList.toggle('dark', theme === 'dark')
     document.documentElement.style.colorScheme = theme
     localStorage.setItem('heartland-theme', theme)
+    localStorage.removeItem('hearland-theme')
   }, [theme])
 
   useEffect(() => {
