@@ -20,8 +20,8 @@ export function HomePage() {
           className="absolute inset-0 opacity-40"
           style={{
             backgroundImage:
-              "linear-gradient(90deg, rgba(2,6,23,.96), rgba(2,6,23,.72), rgba(2,6,23,.35)), url('https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=1800&q=85')",
-            backgroundPosition: "center",
+              "linear-gradient(90deg, rgba(2,6,23,.96), rgba(2,6,23,.72), rgba(2,6,23,.35)), url('/CorbWhip.jpg')",
+            backgroundPosition: "center 35%",
             backgroundSize: "cover",
           }}
         />
