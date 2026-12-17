@@ -1,7 +1,10 @@
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { CheckCircle2, Info } from "lucide-react";
 import { PageHeader } from "../components/PageHeader";
+import { Waiver } from "../components/Waiver";
+import type { WaiverData } from "../data";
 import { useRaces } from "../racesState";
+import { fetchWaivers } from "../waivers";
 
 type RegistrationForm = {
   name: string;
@@ -17,10 +20,60 @@ const initialForm: RegistrationForm = {
   category: "",
 };
 
+const initialWaiver = {
+  guardianName: "",
+  signature: "",
+  accepted: false,
+};
+
+type WaiversState = {
+  adult: WaiverData | null;
+  minor: WaiverData | null;
+  loading: boolean;
+  error: string | null;
+};
+
+const initialWaivers: WaiversState = {
+  adult: null,
+  minor: null,
+  loading: true,
+  error: null,
+};
+
 export function RegistrationPage() {
   const { races, loading: racesLoading, error: racesError } = useRaces();
   const [form, setForm] = useState(initialForm);
+  const [waiver, setWaiver] = useState(initialWaiver);
   const [submitted, setSubmitted] = useState(false);
+  const [waivers, setWaivers] = useState(initialWaivers);
+
+  useEffect(() => {
+    let active = true;
+
+    fetchWaivers()
+      .then(({ adult, minor }) => {
+        if (active) {
+          setWaivers({ adult, minor, loading: false, error: null });
+        }
+      })
+      .catch((error: unknown) => {
+        if (active) {
+          setWaivers({
+            adult: null,
+            minor: null,
+            loading: false,
+            error:
+              error instanceof Error
+                ? error.message
+                : "Unable to load waivers.",
+          });
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleChange = (
     event: ChangeEvent<HTMLInputElement | HTMLSelectElement>,
@@ -58,6 +111,7 @@ export function RegistrationPage() {
                   onClick={() => {
                     setSubmitted(false);
                     setForm(initialForm);
+                    setWaiver(initialWaiver);
                   }}
                   className="mt-8 rounded-full bg-slate-950 px-6 py-3 text-sm font-bold text-white dark:bg-white dark:text-slate-950"
                 >
@@ -141,8 +195,42 @@ export function RegistrationPage() {
                   I have read the race rules and agree to follow the rider code
                   of conduct.
                 </label>
+                {waivers.loading && (
+                  <p role="status" className="mt-8 text-sm text-slate-600 dark:text-slate-300">
+                    Loading waivers...
+                  </p>
+                )}
+                {waivers.error && (
+                  <p role="alert" className="mt-8 text-sm text-red-600 dark:text-red-400">
+                    {waivers.error}
+                  </p>
+                )}
+                {!waivers.loading && !waivers.error && (
+                  <Waiver
+                    riderName={form.name}
+                    isMinor={form.category === "Junior"}
+                    text={
+                      form.category === "Junior"
+                        ? waivers.minor?.exact_text ?? ""
+                        : waivers.adult?.exact_text ?? ""
+                    }
+                    guardianName={waiver.guardianName}
+                    signature={waiver.signature}
+                    accepted={waiver.accepted}
+                    onGuardianNameChange={(guardianName) =>
+                      setWaiver((current) => ({ ...current, guardianName }))
+                    }
+                    onSignatureChange={(signature) =>
+                      setWaiver((current) => ({ ...current, signature }))
+                    }
+                    onAcceptedChange={(accepted) =>
+                      setWaiver((current) => ({ ...current, accepted }))
+                    }
+                  />
+                )}
                 <button
                   type="submit"
+                  disabled={waivers.loading || waivers.error !== null}
                   className="mt-8 w-full rounded-full bg-emerald-500 px-7 py-4 text-sm font-black uppercase tracking-wider text-slate-950 transition hover:bg-emerald-400 sm:w-auto"
                 >
                   Submit registration

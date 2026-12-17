@@ -49,6 +49,12 @@ The schedule, registration form, and featured next race load from
 `http://127.0.0.1:8787/api/races`. Start the API service locally to populate
 these sections.
 
+## Waiver data
+
+The registration form loads the adult and minor waiver text from
+`/api/waivers/adult-v1` and `/api/waivers/minor-v1`. The form does not use a
+hard-coded waiver fallback when either endpoint is unavailable.
+
 ## Project structure
 
 ```text
@@ -63,9 +69,10 @@ src/
 
 ## Demo data
 
-The registration form intentionally has no backend or database. It validates the
-browser form, shows a confirmation state, and stores no personal information.
-Race results and standings are sample data for website demonstration.
+The registration form validates the browser form, shows a confirmation state,
+and stores no personal information. Waiver text is loaded from the API, while
+the registration itself has no backend submission. Race results and standings
+are sample data for website demonstration.
 
 ## Documentation
 
