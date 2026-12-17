@@ -2,8 +2,7 @@ import { useState } from 'react'
 import { Medal, Trophy } from 'lucide-react'
 import { PageHeader } from '../components/PageHeader'
 import { raceResults, standings } from '../data'
-
-type Tab = 'results' | 'standings'
+import type { Tab } from '../types/results'
 
 export function ResultsPage() {
   const [tab, setTab] = useState<Tab>('results')

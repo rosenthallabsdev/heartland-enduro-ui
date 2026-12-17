@@ -1,7 +1,7 @@
 import { CalendarDays, Clock3, Flag, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PageHeader } from '../components/PageHeader'
-import { useRaces } from '../racesState'
+import { useRaces } from '../context/racesState'
 
 export function SchedulePage() {
   const { races, loading, error } = useRaces()

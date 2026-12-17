@@ -1,9 +1,10 @@
 import { useEffect, useState, type ReactNode } from "react";
-import type { Race } from "./data";
-import { RacesContext, type RacesState } from "./racesState";
+import { apiUrl } from "../api/config";
+import type { Race } from "../types/race";
+import type { RacesState } from "../types/racesState";
+import { RacesContext } from "./racesState";
 
-const RACES_URL =
-  "https://heartland-enduro-api.rosenthallabs-dev.workers.dev/api/races"; // 'http://127.0.0.1:8787/api/races'
+const RACES_URL = apiUrl("races");
 let racesRequest: Promise<Race[]> | undefined;
 
 function fetchRaces() {

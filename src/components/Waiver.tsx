@@ -1,16 +1,5 @@
 import { useEffect, useRef } from "react";
-
-type WaiverProps = {
-  riderName: string;
-  isMinor?: boolean;
-  text: string;
-  guardianName?: string;
-  signature: string;
-  accepted: boolean;
-  onGuardianNameChange?: (guardianName: string) => void;
-  onSignatureChange: (signature: string) => void;
-  onAcceptedChange: (accepted: boolean) => void;
-};
+import type { WaiverProps } from "../types/waiverComponent";
 
 function normalize(value: string) {
   return value.trim().toLocaleLowerCase();

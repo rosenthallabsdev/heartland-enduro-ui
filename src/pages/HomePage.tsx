@@ -7,7 +7,7 @@ import {
   Users,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useRaces } from "../racesState";
+import { useRaces } from "../context/racesState";
 
 export function HomePage() {
   const { races, loading: racesLoading, error: racesError } = useRaces();

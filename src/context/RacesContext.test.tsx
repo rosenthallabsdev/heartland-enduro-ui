@@ -41,9 +41,7 @@ describe('RacesProvider', () => {
 
     expect(await screen.findByText('King Kong Krusher')).toBeInTheDocument()
     expect(fetchMock).toHaveBeenCalledTimes(1)
-    expect(fetchMock).toHaveBeenCalledWith(
-      'https://heartland-enduro-api.rosenthallabs-dev.workers.dev/api/races',
-    )
+    expect(fetchMock).toHaveBeenCalledWith('http://127.0.0.1:8787/api/races')
   })
 
   it('surfaces API failures', async () => {

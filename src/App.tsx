@@ -6,7 +6,7 @@ import { RegistrationPage } from './pages/RegistrationPage'
 import { ResultsPage } from './pages/ResultsPage'
 import { RulesPage } from './pages/RulesPage'
 import { SchedulePage } from './pages/SchedulePage'
-import { RacesProvider } from './RacesContext'
+import { RacesProvider } from './context/RacesContext'
 
 function App() {
   return (

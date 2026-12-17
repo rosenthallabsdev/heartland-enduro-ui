@@ -1,13 +1,11 @@
-import type { WaiverData, WaiverVersion } from "./data";
+import type {
+  WaiverData,
+  Waivers,
+  WaiverVersion,
+} from "../types/waiver";
+import { apiUrl } from "./config";
 
-const WAIVERS_URL =
-  "https://heartland-enduro-api.rosenthallabs-dev.workers.dev/api/waivers";
-//"http://127.0.0.1:8787/api/waivers";
-
-export type Waivers = {
-  adult: WaiverData;
-  minor: WaiverData;
-};
+const WAIVERS_URL = apiUrl("waivers");
 
 let waiversRequest: Promise<Waivers> | undefined;
 

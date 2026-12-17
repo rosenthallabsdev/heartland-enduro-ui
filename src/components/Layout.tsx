@@ -11,8 +11,7 @@ import {
   Outlet,
   useLocation,
 } from 'react-router-dom'
-
-type Theme = 'light' | 'dark'
+import type { Theme } from '../types/layout'
 
 const navigation = [
   { label: 'Home', to: '/' },

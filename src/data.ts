@@ -1,20 +1,3 @@
-export type Race = {
-  name: string
-  date: string
-  location: string
-  stages: number
-  status: 'Registration open' | 'Coming soon' | 'Registration closed'
-}
-
-export type WaiverVersion = 'adult-v1' | 'minor-v1'
-
-export type WaiverData = {
-  version_identifier: WaiverVersion
-  exact_text: string
-  effective_date: string
-  sha256_hash: string
-}
-
 export const raceResults = [
   { place: 1, rider: 'Maya Thompson', category: 'Pro Women', time: '31:42.8' },
   { place: 2, rider: 'Elena Torres', category: 'Pro Women', time: '32:05.1' },

@@ -1,11 +1,5 @@
 import { createContext, useContext } from 'react'
-import type { Race } from './data'
-
-export type RacesState = {
-  races: Race[]
-  loading: boolean
-  error: string | null
-}
+import type { RacesState } from '../types/racesState'
 
 export const RacesContext = createContext<RacesState | null>(null)
 

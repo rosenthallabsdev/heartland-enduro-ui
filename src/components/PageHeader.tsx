@@ -1,8 +1,4 @@
-type PageHeaderProps = {
-  eyebrow: string
-  title: string
-  description: string
-}
+import type { PageHeaderProps } from '../types/pageHeader'
 
 export function PageHeader({ eyebrow, title, description }: PageHeaderProps) {
   return (

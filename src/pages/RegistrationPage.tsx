@@ -2,16 +2,10 @@ import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { CheckCircle2, Info } from "lucide-react";
 import { PageHeader } from "../components/PageHeader";
 import { Waiver } from "../components/Waiver";
-import type { WaiverData } from "../data";
-import { useRaces } from "../racesState";
-import { fetchWaivers } from "../waivers";
-
-type RegistrationForm = {
-  name: string;
-  email: string;
-  race: string;
-  category: string;
-};
+import type { RegistrationForm, WaiversState } from "../types/registration";
+import { useRaces } from "../context/racesState";
+import { fetchWaivers } from "../api/waivers";
+import { postRegistration } from "../api/registrations";
 
 const initialForm: RegistrationForm = {
   name: "",
@@ -26,13 +20,6 @@ const initialWaiver = {
   accepted: false,
 };
 
-type WaiversState = {
-  adult: WaiverData | null;
-  minor: WaiverData | null;
-  loading: boolean;
-  error: string | null;
-};
-
 const initialWaivers: WaiversState = {
   adult: null,
   minor: null,
@@ -45,6 +32,8 @@ export function RegistrationPage() {
   const [form, setForm] = useState(initialForm);
   const [waiver, setWaiver] = useState(initialWaiver);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submissionError, setSubmissionError] = useState<string | null>(null);
   const [waivers, setWaivers] = useState(initialWaivers);
 
   useEffect(() => {
@@ -81,9 +70,32 @@ export function RegistrationPage() {
     setForm({ ...form, [event.target.name]: event.target.value });
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    setSubmissionError(null);
+
+    try {
+      await postRegistration({
+        name: form.name,
+        email: form.email,
+        race: form.race,
+        category: form.category,
+        guardianName:
+          form.category === "Junior" ? waiver.guardianName : undefined,
+        signature: waiver.signature,
+        accepted: true,
+      });
+      setSubmitted(true);
+    } catch (error) {
+      setSubmissionError(
+        error instanceof Error
+          ? error.message
+          : "Unable to submit registration.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -110,6 +122,7 @@ export function RegistrationPage() {
                   type="button"
                   onClick={() => {
                     setSubmitted(false);
+                    setSubmissionError(null);
                     setForm(initialForm);
                     setWaiver(initialWaiver);
                   }}
@@ -228,12 +241,24 @@ export function RegistrationPage() {
                     }
                   />
                 )}
+                {submissionError && (
+                  <p
+                    role="alert"
+                    className="mt-6 text-sm text-red-600 dark:text-red-400"
+                  >
+                    {submissionError}
+                  </p>
+                )}
                 <button
                   type="submit"
-                  disabled={waivers.loading || waivers.error !== null}
+                  disabled={
+                    submitting ||
+                    waivers.loading ||
+                    waivers.error !== null
+                  }
                   className="mt-8 w-full rounded-full bg-emerald-500 px-7 py-4 text-sm font-black uppercase tracking-wider text-slate-950 transition hover:bg-emerald-400 sm:w-auto"
                 >
-                  Submit registration
+                  {submitting ? "Submitting..." : "Submit registration"}
                 </button>
               </form>
             )}
