@@ -34,6 +34,7 @@ export function RegistrationPage() {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submissionError, setSubmissionError] = useState<string | null>(null);
+  const [confirmationEmailSent, setConfirmationEmailSent] = useState(false);
   const [waivers, setWaivers] = useState(initialWaivers);
 
   useEffect(() => {
@@ -76,7 +77,7 @@ export function RegistrationPage() {
     setSubmissionError(null);
 
     try {
-      await postRegistration({
+      const result = await postRegistration({
         name: form.name,
         email: form.email,
         race: form.race,
@@ -86,6 +87,7 @@ export function RegistrationPage() {
         signature: waiver.signature,
         accepted: true,
       });
+      setConfirmationEmailSent(result.confirmationEmailSent);
       setSubmitted(true);
     } catch (error) {
       setSubmissionError(
@@ -103,7 +105,7 @@ export function RegistrationPage() {
       <PageHeader
         eyebrow="Join the series"
         title="Register for race day"
-        description="Choose a race, select your category, and get on the start list. This demo stores no personal information."
+        description="Choose a race, select your category, and get on the start list. A confirmation email will be sent after registration."
       />
       <section className="bg-slate-50 px-5 py-16 sm:px-8 dark:bg-slate-900">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_360px]">
@@ -115,14 +117,16 @@ export function RegistrationPage() {
                   Registration received!
                 </h2>
                 <p className="mx-auto mt-4 max-w-lg leading-7 text-slate-600 dark:text-slate-300">
-                  Thanks, {form.name}. Your demo registration for {form.race} is
-                  ready for review.
+                  {confirmationEmailSent
+                    ? `Thanks, ${form.name}. Your registration for ${form.race} is confirmed. A confirmation email was sent to ${form.email}.`
+                    : `Thanks, ${form.name}. Your registration for ${form.race} was received, but we couldn't send a confirmation email to ${form.email}. Please contact the organizers to confirm.`}
                 </p>
                 <button
                   type="button"
                   onClick={() => {
                     setSubmitted(false);
                     setSubmissionError(null);
+                    setConfirmationEmailSent(false);
                     setForm(initialForm);
                     setWaiver(initialWaiver);
                   }}

@@ -23,21 +23,23 @@ function isRegistrationResponse(
     (registration.waiverVersion === "adult-v1" ||
       registration.waiverVersion === "minor-v1") &&
     registration.accepted === true &&
-    typeof registration.createdAt === "string"
+    typeof registration.createdAt === "string" &&
+    typeof registration.confirmationEmailSent === "boolean"
   );
 }
 
 function isRegistrationError(payload: unknown): payload is {
   error: string;
-  details: string[];
+  details?: string[];
 } {
   if (typeof payload !== "object" || payload === null) return false;
 
   const error = payload as Record<string, unknown>;
   return (
     typeof error.error === "string" &&
-    Array.isArray(error.details) &&
-    error.details.every((detail) => typeof detail === "string")
+    (error.details === undefined ||
+      (Array.isArray(error.details) &&
+        error.details.every((detail) => typeof detail === "string")))
   );
 }
 
@@ -63,7 +65,7 @@ export async function postRegistration(
 
   if (!response.ok) {
     if (isRegistrationError(payload)) {
-      throw new Error(payload.details.join(" "));
+      throw new Error(payload.details?.join(" ") || payload.error);
     }
 
     throw new Error(
