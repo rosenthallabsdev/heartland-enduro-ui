@@ -6,6 +6,13 @@ import type {
 
 const REGISTRATIONS_URL = apiUrl("registrations");
 
+export class RegistrationConflictError extends Error {
+  constructor() {
+    super("This rider is already registered for this race.");
+    this.name = "RegistrationConflictError";
+  }
+}
+
 function isRegistrationResponse(
   payload: unknown,
 ): payload is RegistrationResponse {
@@ -51,6 +58,10 @@ export async function postRegistration(
     },
     body: JSON.stringify(registration),
   });
+
+  if (response.status === 409) {
+    throw new RegistrationConflictError();
+  }
 
   let payload: unknown;
   try {

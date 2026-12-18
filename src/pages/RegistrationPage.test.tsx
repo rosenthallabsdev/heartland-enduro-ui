@@ -277,4 +277,93 @@ describe('RegistrationPage', () => {
       screen.getByRole('button', { name: 'Submit registration' }),
     ).toBeEnabled()
   })
+
+  it('shows an already registered message and preserves the form on conflict', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url: string) => {
+        if (url.endsWith('/api/races')) {
+          return Promise.resolve({
+            ok: true,
+            json: async () => [
+              {
+                name: 'King Kong Krusher',
+                date: 'May 1-2, 2026',
+                location: 'Crescent, IA',
+                stages: 5,
+                status: 'Registration open',
+              },
+            ],
+          })
+        }
+
+        if (url.endsWith('/api/waivers/adult-v1')) {
+          return Promise.resolve({
+            ok: true,
+            json: async () => ({
+              version_identifier: 'adult-v1',
+              exact_text: 'Adult waiver text from the API.',
+              effective_date: '2026-12-17',
+              sha256_hash: 'a'.repeat(64),
+            }),
+          })
+        }
+
+        if (url.endsWith('/api/waivers/minor-v1')) {
+          return Promise.resolve({
+            ok: true,
+            json: async () => ({
+              version_identifier: 'minor-v1',
+              exact_text: 'Minor waiver text from the API.',
+              effective_date: '2026-12-17',
+              sha256_hash: 'b'.repeat(64),
+            }),
+          })
+        }
+
+        if (url.endsWith('/api/registrations')) {
+          return Promise.resolve({
+            ok: false,
+            status: 409,
+          })
+        }
+
+        throw new Error(`Unexpected URL: ${url}`)
+      }),
+    )
+
+    const user = userEvent.setup()
+    render(
+      <RacesProvider>
+        <RegistrationPage />
+      </RacesProvider>,
+    )
+
+    await user.type(screen.getByLabelText('Rider name'), 'Alex Rider')
+    await user.type(screen.getByLabelText('Email'), 'alex@example.com')
+    await user.selectOptions(screen.getByLabelText('Race'), 'King Kong Krusher')
+    await user.selectOptions(screen.getByLabelText('Category'), 'Sport')
+    await screen.findByText('Adult waiver text from the API.')
+    await user.click(
+      screen.getByRole('checkbox', {
+        name: 'I have read the race rules and agree to follow the rider code of conduct.',
+      }),
+    )
+    await user.type(screen.getByLabelText('Typed signature'), 'Alex Rider')
+    await user.click(
+      screen.getByRole('checkbox', {
+        name: 'I have read and agree to this waiver.',
+      }),
+    )
+    await user.click(screen.getByRole('button', { name: 'Submit registration' }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'This rider is already registered for this race.',
+    )
+    expect(screen.getByLabelText('Rider name')).toHaveValue('Alex Rider')
+    expect(screen.getByLabelText('Email')).toHaveValue('alex@example.com')
+    expect(
+      screen.getByRole('button', { name: 'Submit registration' }),
+    ).toBeEnabled()
+  })
 })

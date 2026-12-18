@@ -5,7 +5,10 @@ import { Waiver } from "../components/Waiver";
 import type { RegistrationForm, WaiversState } from "../types/registration";
 import { useRaces } from "../context/racesState";
 import { fetchWaivers } from "../api/waivers";
-import { postRegistration } from "../api/registrations";
+import {
+  postRegistration,
+  RegistrationConflictError,
+} from "../api/registrations";
 
 const initialForm: RegistrationForm = {
   name: "",
@@ -89,7 +92,9 @@ export function RegistrationPage() {
       setSubmitted(true);
     } catch (error) {
       setSubmissionError(
-        error instanceof Error
+        error instanceof RegistrationConflictError
+          ? error.message
+          : error instanceof Error
           ? error.message
           : "Unable to submit registration.",
       );
