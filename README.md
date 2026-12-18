@@ -6,7 +6,7 @@ A responsive React and TypeScript website for a fictional mountain bike enduro s
 
 - **Home** - season overview, next race, and registration call-to-action
 - **Schedule** - 2026 race calendar and series pass information
-- **Registration** - accessible demo registration form with confirmation state
+- **Registration** - accessible rider registration form with emailed confirmation
 - **Results & standings** - tabbed sample race results and season standings
 - **Rules & categories** - category descriptions and expandable race rules
 - **About & sponsors** - series story, values, and partner list
@@ -69,10 +69,9 @@ src/
 
 ## Demo data
 
-The registration form validates the browser form, shows a confirmation state,
-and stores no personal information. Waiver text is loaded from the API, while
-the registration itself has no backend submission. Race results and standings
-are sample data for website demonstration.
+The registration form submits rider details and waiver acceptance to the API.
+Successful registrations receive a confirmation email. Race results and
+standings are sample data for website demonstration.
 
 ## Documentation
 

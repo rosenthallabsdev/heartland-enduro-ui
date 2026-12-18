@@ -65,6 +65,7 @@ describe('RegistrationPage', () => {
             waiverVersion: 'minor-v1',
             accepted: true,
             createdAt: '2026-12-17 12:00:00',
+            confirmationEmailSent: true,
           }),
         })
       }
@@ -107,7 +108,9 @@ describe('RegistrationPage', () => {
     await user.click(screen.getByRole('button', { name: 'Submit registration' }))
 
     expect(await screen.findByRole('status')).toHaveTextContent('Registration received!')
-    expect(screen.getByRole('status')).toHaveTextContent('Alex Rider')
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'A confirmation email was sent to alex@example.com.',
+    )
 
     await user.click(
       screen.getByRole('button', { name: 'Register another rider' }),
